@@ -1,6 +1,7 @@
 #include "lut.h"
 #include "display_ops.h"
 #include "esp_log.h"
+#include <esp_timer.h>
 #include "freertos/task.h"
 #include <string.h>
 
