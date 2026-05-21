@@ -1,5 +1,8 @@
 #include "rmt_pulse.h"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcpp"
 #include "driver/rmt.h"
+#pragma GCC diagnostic pop
 #include "esp_system.h"
 #include "soc/rmt_struct.h"
 

@@ -1,6 +1,5 @@
 #include "i2s_data_bus.h"
 #include "display_ops.h"
-#include "driver/periph_ctrl.h"
 #if ESP_IDF_VERSION < (4, 0, 0) || ARDUINO_ARCH_ESP32
 #include "rom/gpio.h"
 #include "rom/lldesc.h"
@@ -81,7 +80,7 @@ static void IRAM_ATTR i2s_int_hdl(void *arg) {
 }
 
 volatile uint8_t IRAM_ATTR *i2s_get_current_buffer() {
-  return current_buffer ? i2s_state.dma_desc_a->buf : i2s_state.dma_desc_b->buf;
+  return (volatile uint8_t *)(current_buffer ? i2s_state.dma_desc_a->buf : i2s_state.dma_desc_b->buf);
 }
 
 bool IRAM_ATTR i2s_is_busy() {
