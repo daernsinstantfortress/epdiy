@@ -1,5 +1,8 @@
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcpp"
 #include "driver/adc.h"
 #include "esp_adc_cal.h"
+#pragma GCC diagnostic pop
 #include "esp_log.h"
 #include "display_ops.h"
 

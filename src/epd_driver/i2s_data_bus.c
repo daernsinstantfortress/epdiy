@@ -1,5 +1,6 @@
 #include "i2s_data_bus.h"
 #include "display_ops.h"
+#include "esp_private/periph_ctrl.h"
 #if ESP_IDF_VERSION < (4, 0, 0) || ARDUINO_ARCH_ESP32
 #include "rom/gpio.h"
 #include "rom/lldesc.h"
