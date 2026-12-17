@@ -16,6 +16,7 @@
 #include "esp_heap_caps.h"
 #include "soc/i2s_reg.h"
 #include "soc/i2s_struct.h"
+#include "soc/gpio_sig_map.h"  // I2S1O_* signal numbers (no longer included indirectly on ESP-IDF 6)
 #include "soc/rtc.h"
 
 /// DMA descriptors for front and back line buffer.
