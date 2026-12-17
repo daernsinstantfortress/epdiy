@@ -1,6 +1,7 @@
 #ifndef TPS65185_H
 #define TPS65185_H
 
+#if defined(CONFIG_EPD_BOARD_REVISION_V6)  // v6 board only (legacy I2C driver)
 #include <driver/i2c.h>
 
 #define TPS_REG_TMST_VALUE 0x00
@@ -34,4 +35,5 @@ void tps_set_vcom(i2c_port_t i2c_num, unsigned vcom_mV);
  */
 int8_t tps_read_thermistor(i2c_port_t i2c_num);
 
+#endif  // CONFIG_EPD_BOARD_REVISION_V6
 #endif //  TPS65185_H

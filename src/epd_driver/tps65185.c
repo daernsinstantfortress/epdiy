@@ -1,3 +1,5 @@
+#include "sdkconfig.h"
+#if defined(CONFIG_EPD_BOARD_REVISION_V6)  // v6 board only (I2C)
 
 #include "tps65185.h"
 #include "esp_err.h"
@@ -94,3 +96,5 @@ int8_t tps_read_thermistor(i2c_port_t i2c_num) {
     }
     return (int8_t)tps_read_register(i2c_num, TPS_REG_TMST_VALUE);
 }
+
+#endif  // CONFIG_EPD_BOARD_REVISION_V6

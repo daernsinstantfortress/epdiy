@@ -2,6 +2,7 @@
 #define PCA9555_H
 
 #include <esp_err.h>
+#if defined(CONFIG_EPD_BOARD_REVISION_V6)  // v6 board only (legacy I2C driver)
 #include <driver/i2c.h>
 
 #define PCA_PIN_P00       0x0001
@@ -33,4 +34,5 @@ esp_err_t pca9555_set_value(i2c_port_t port, uint8_t config_value, int high_port
 esp_err_t pca9555_set_inversion(i2c_port_t port, uint8_t config_value, int high_port);
 esp_err_t pca9555_set_config(i2c_port_t port, uint8_t config_value, int high_port);
 
+#endif  // CONFIG_EPD_BOARD_REVISION_V6
 #endif // PCA9555_H

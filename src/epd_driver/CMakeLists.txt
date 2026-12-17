@@ -10,10 +10,11 @@ set(app_sources "epd_driver.c"
 				"builtin_waveforms.c"
                 "i2s_data_bus.c"
                 "rmt_pulse.c"
+                "rmt_compat.c"
 				"highlevel.c"
 				"epd_temperature.c")
 
 
-idf_component_register(SRCS ${app_sources} INCLUDE_DIRS "include" REQUIRES esp_adc_cal)
+idf_component_register(SRCS ${app_sources} INCLUDE_DIRS "include" REQUIRES driver esp_adc esp_driver_gpio)
 
 set_source_files_properties("lut.c" PROPERTIES COMPILE_OPTIONS -mno-fix-esp32-psram-cache-issue)

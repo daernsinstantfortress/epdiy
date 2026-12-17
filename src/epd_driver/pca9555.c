@@ -1,3 +1,5 @@
+#include "sdkconfig.h"
+#if defined(CONFIG_EPD_BOARD_REVISION_V6)  // v6 board only (I2C)
 
 
 #include <esp_err.h>
@@ -97,3 +99,5 @@ uint8_t pca9555_read_input(i2c_port_t i2c_port, int high_port) {
 
 	return r_data[0];
 }
+
+#endif  // CONFIG_EPD_BOARD_REVISION_V6

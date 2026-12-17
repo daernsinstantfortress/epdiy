@@ -2,8 +2,9 @@
 #include "esp_assert.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
-#if ESP_IDF_VERSION < (4, 0, 0) || ARDUINO_ARCH_ESP32
-#include "miniz.h"
+#include <esp_idf_version.h>
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0) || ESP_IDF_VERSION < (4, 0, 0) || ARDUINO_ARCH_ESP32
+#include <miniz.h>
 #else
 #include "esp32/rom/miniz.h"
 #endif

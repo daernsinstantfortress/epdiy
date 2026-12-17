@@ -1,8 +1,3 @@
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wcpp"
-#include "driver/adc.h"
-#include "esp_adc_cal.h"
-#pragma GCC diagnostic pop
 #include "esp_log.h"
 #include "display_ops.h"
 
@@ -15,6 +10,13 @@ float epd_ambient_temperature()
 }
 #else
 #ifndef CONFIG_EPD_BOARD_REVISION_V6
+// The legacy ADC driver is only needed for boards v4 - v5 (ESP-IDF 6 removed it; the LilyGo branch above
+// doesn't use it)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcpp"
+#include "driver/adc.h"
+#include "esp_adc_cal.h"
+#pragma GCC diagnostic pop
 /// Use GPIO 35 for boards v4 - v5
 static const adc1_channel_t channel = ADC1_CHANNEL_7;
 static esp_adc_cal_characteristics_t adc_chars;
