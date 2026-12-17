@@ -11,6 +11,7 @@ set(app_sources "epd_driver.c"
                 "i2s_data_bus.c"
                 "rmt_pulse.c"
                 "rmt_compat.c"
+                "eink.c"
 				"highlevel.c"
 				"epd_temperature.c")
 
